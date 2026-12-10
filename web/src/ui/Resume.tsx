@@ -3,25 +3,7 @@ import { ZooopLogo } from './ZooopLogo'
 import { SOCIAL_ICONS } from './SocialIcons'
 import { FOCUS_POINTS } from '../data/focusPoints'
 
-const SOCIAL_LINKS = [
-  {
-    id: 'douyin',
-    label: '抖音',
-    href: 'https://www.douyin.com/user/MS4wLjABAAAAlmQDgHf0NlbsjrfWENm8LyrIikxSRRq7mzlzQSIStQJkV7Ju52B6A55zw5TUDU5d',
-  },
-  {
-    id: 'bilibili',
-    label: 'B站',
-    href: 'https://space.bilibili.com/275344092?spm_id_from=333.937.0.0',
-  },
-  {
-    id: 'xiaohongshu',
-    label: '小红书',
-    href: 'https://www.xiaohongshu.com/user/profile/5ceba8c8000000000502fd69',
-  },
-]
-
-// 履历数据（双语）。英文为译稿，可按需润色。
+// 履历数据。Tyler 的 5 段履历，对应 glb 里的 5 个相机停靠点 focus-1…5。
 interface ResumeGroup {
   heading?: string
   logo?: string
@@ -39,107 +21,58 @@ interface ResumeEntry {
   points?: string[]
   groups?: ResumeGroup[]
 }
+const TYLER_ENTRIES: ResumeEntry[] = [
+  {
+    period: '2022 – Now',
+    place: 'Singapore American School',
+    role: 'Advanced engineering & math track',
+    points: [
+      'AP Calc BC · Multivariable Calculus · Linear Algebra · Physics C',
+      'Building across robotics, AI research, and software',
+    ],
+  },
+  {
+    period: '2022 – Now',
+    place: 'VEX Robotics · Team 6546',
+    role: 'Lead Mechanical Engineer & Captain',
+    points: [
+      'Mechanical design, Fusion 360 CAD, CNC fabrication, autonomous C++',
+      'Scaled team scoring ~400% over 3 seasons; mentored 15+ builders',
+      '2025 VEX Worlds qualifier · Design & Excellence Awards',
+    ],
+  },
+  {
+    period: '2026',
+    place: 'AI & Engineering Research',
+    role: 'Researcher & author',
+    points: [
+      'PeerConf — efficient parallel LLM reasoning · co-author · 3× NeurIPS 2026 workshops',
+      'EV motor vibration FEA — sole author · mentored at UC Berkeley',
+    ],
+  },
+  {
+    period: '2024 – Now',
+    place: 'Teaching & Outreach',
+    role: 'Coach · founder',
+    points: [
+      'Co-founded VEX IQ/V5 classes at Techno Arts — coaching & curriculum',
+      'Founded open-source STEM robotics kits for girls in Pokhara, Nepal',
+    ],
+  },
+  {
+    period: '2025 – Now',
+    place: 'Building & Now',
+    role: 'AI engineering intern · maker',
+    points: [
+      'AI engineering intern at SmartStickies (NFC/QR phygital products)',
+      'Working at the intersection of mechanical engineering and AI',
+    ],
+  },
+]
+
 const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = {
-  en: {
-    title: 'Résumé',
-    entries: [
-      {
-        period: '2013 – 2017',
-        place: 'Sun Yat-sen University',
-        role: 'B.S. in Software Engineering',
-      },
-      {
-        period: '2017 – 2020',
-        place: 'HOTSAR Studio · Shanghai',
-        role: 'Co-founder',
-        logo: { src: `${import.meta.env.BASE_URL}images/hotsar.jpg`, alt: 'HOTSAR' },
-        points: [
-          'Co-founder · team of 20+',
-          'Clients: Alibaba brands, Tencent, NetEase, DiDi, China Resources, McDonald’s…',
-          'Work: development / creative direction / animation / team management',
-        ],
-      },
-      {
-        period: '2020 – 2025',
-        place: 'Bad Printer Studio · Shenzhen',
-        role: 'Founder',
-        logo: { src: `${import.meta.env.BASE_URL}images/bp.png`, alt: 'Bad Printer Studio' },
-        points: [
-          'Founder · team of 14',
-          'Clients: Honor of Kings / Trip.com / ByteDance / Kuaishou / VIVO / Tecno / Xiaomi / IM Motors…',
-          'Work: team management / creative direction / animation / development',
-        ],
-      },
-      {
-        period: '2025 – Now',
-        place: 'Content Creator',
-        groups: [
-          {
-            heading: '小郑还挺忙',
-            logoImg: `${import.meta.env.BASE_URL}images/buzyzheng.png`,
-            sub: 'tech-DIY creator',
-            items: ['120K on Douyin · 87K on Bilibili · 23K on Xiaohongshu'],
-            links: SOCIAL_LINKS,
-          },
-        ],
-      },
-      {
-        period: '2026 – Now',
-        place: 'Indie Developer',
-        groups: [{ logo: 'zooop', sub: 'AI creation platform', link: 'https://zooop.ai/' }],
-      },
-    ],
-  },
-  zh: {
-    title: 'Résumé',
-    entries: [
-      {
-        period: '2013 – 2017',
-        place: '中山大学',
-        role: '软件工程 · 本科',
-      },
-      {
-        period: '2017 – 2020',
-        place: 'HOTSAR 工作室 · 上海',
-        role: '联合创始人',
-        logo: { src: `${import.meta.env.BASE_URL}images/hotsar.jpg`, alt: 'HOTSAR' },
-        points: [
-          '联合创始人，团队人数 20+',
-          '服务客户：阿里系品牌、腾讯、网易、滴滴、华润、麦当劳…',
-          '负责：技术开发 / 创意策划 / 动画制作 / 团队管理',
-        ],
-      },
-      {
-        period: '2020 – 2025',
-        place: '坏打印机工作室 · 深圳',
-        role: '创始人',
-        logo: { src: `${import.meta.env.BASE_URL}images/bp.png`, alt: '坏打印机工作室' },
-        points: [
-          '创始人，团队人数 14',
-          '服务客户：王者荣耀 / 携程 / 字节 / 快手 / VIVO / 传音 / 小米…',
-          '负责：团队管理 / 创意策划 / 动画制作 / 技术开发',
-        ],
-      },
-      {
-        period: '2025 – 至今',
-        place: '自媒体博主',
-        groups: [
-          {
-            heading: '小郑还挺忙',
-            logoImg: `${import.meta.env.BASE_URL}images/buzyzheng.png`,
-            sub: '科技 DIY 博主',
-            items: ['抖音 12 万 · B站 8.7 万 · 小红书 2.3 万 关注'],
-            links: SOCIAL_LINKS,
-          },
-        ],
-      },
-      {
-        period: '2026 – 至今',
-        place: '独立开发',
-        groups: [{ logo: 'zooop', sub: 'AI 创作平台', link: 'https://zooop.ai/' }],
-      },
-    ],
-  },
+  en: { title: 'Résumé', entries: TYLER_ENTRIES },
+  zh: { title: 'Résumé', entries: TYLER_ENTRIES },
 }
 
 // 履历条目依次对应 glb 里的聚焦锚点（相机停靠点），顺序须与 entries 一致。

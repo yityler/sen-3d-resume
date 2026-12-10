@@ -1531,3 +1531,27 @@ canvas {
     font-size: 11.5px;
   }
 }
+
+/* ---------- 底部署名（Tyler + 原作者 Sen Zheng 代码署名） ---------- */
+.site-credit {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 24px 48px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-align: center;
+}
+.site-credit a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--muted);
+}
+.site-credit-sep {
+  opacity: 0.6;
+}
